@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'burpfuzzer'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'net.portswigger.burp.extensions:montoya-api:2024.12'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveBaseName = 'burp-fuzzer'
+    manifest {
+        attributes(
+            'Implementation-Title': 'Burp Fuzzer',
+            'Implementation-Version': version
+        )
+    }
+}
